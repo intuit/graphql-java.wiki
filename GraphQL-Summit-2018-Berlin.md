@@ -130,7 +130,15 @@ Existing GraphQL products either automate data fetching using shared databases o
 
 We have successfully built a solution integrated with API Gateway that already serves millions of requests per day.
 
-Out solution is based on building an execution plan using [Dependency Graph](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&uact=8&ved=0ahUKEwjSscTujYHZAhVK-mMKHftaCUAQFggxMAI&url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDependency_graph&usg=AOvVaw0wFKCwnDwjOJuW99BwOR2u) for the entire query or mutation (multiple patents filed). 
+Our solution is based on building an execution plan using [Dependency Graph](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&uact=8&ved=0ahUKEwjSscTujYHZAhVK-mMKHftaCUAQFggxMAI&url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDependency_graph&usg=AOvVaw0wFKCwnDwjOJuW99BwOR2u) for the entire query or mutation (multiple patents filed). 
+When building the plan we consult services topology with an externally provided `CoalescenceStrategy`. API Gateway decomposes outbound requests by services boundaries and batches them by the same target URL. 
+
+On the domain side our SDK uses the same kind of decomposition but with different `CoalescenceStrategy` to decompose batched queries by providers registered in the class path.
+
+> `Provider` is a component responsible for performing CRUD operations on objects of a certain type.
+
+Ideally micro-services are implemented using our SDK that sets up standard endpoints (we only need BATCH at this point), standard marshaling protocol and coherent type system generated from the centrally managed contract. The same contract is used to generate graphql type system to ensure consistency across components.
+For the non-compliant services/endpoints it is possible to register protocol adapters that translate outbound messages to the target service format and inbound response messages into the format defined by the contract.
 
 Depending on the services capabilities and/or performance statistics there is a possibility to select an optimized execution plan for a given query.
 In the near future this solution will be improved with a transaction management component to ensure data integrity during mutation requests.
