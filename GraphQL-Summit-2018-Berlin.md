@@ -1,0 +1,132 @@
+## Elevator Pitch (< 300 characters)
+We’ve started supporting GraphQL about 2+ years ago.
+
+We’ve built some experience in GraphQL server domain and methodology to decompose complex queries and mutations, orchestrate and optimize the calls across multiple micro-services and at the same time enable their rapid parallel evolution.
+
+## Description
+Below are 2 main use cases I'd like to discuss solutions for:
+
+### Use case #1
+
+> find all invoices whose customer first name is like "John".
+
+How to solve this use case with GraphQL if the target of this query is not a relational database, but micro-services, each responsible for its own data type?
+
+If we had Invoice and Customer types defined like below:
+
+    type Invoice {
+        id: String!
+        description: String
+        date: Date
+        amount: Float
+        customer: Customer
+        account: Account
+        ...
+    }
+    type Customer {
+        id: String!
+        firstName: String
+        lastName: String
+        ...
+    }
+    type Account {
+        id: String!
+        name: String
+        balance: Float
+        ...
+    }
+
+the GraphQL query would look like:
+
+    query {
+        invoices (filterBy: "customer.firstName like '%John%'") {
+            id
+            date
+            amount
+            customer {
+                id
+                firstName
+                lastName
+            }
+        }
+    }
+
+How to fulfill this query?
+
+In order to filter Invoices by their `customer.name` one would need to:
+1. find all Customers whose `name` is like %John%
+2. find all Invoices that have their `customer.id` reference in a set of values obtained from matching Customers above 
+
+GraphQL spec and engine can only organize fetching depending fields from top to bottom, i.e. resolver for `customer` field is executed after the resolver for `invoices` one.
+However, `invoices` field needs to be filtered by a predicate depending on their `customer` sub-field and there are NO provisions in GraphQL to build dependencies from bottom to top. 
+One way to solve the filtering problem is to define a "special" resolver that "knows" how to filter Invoices by their customer name.
+
+Then what if we slightly modify the use case?
+
+> find all invoices whose customer first name is like "John" and/or customer last name is like "Doe"
+
+or, even more:
+
+> find all invoices whose customer first name is like "John" or account balance is >= $1000.00
+
+We could keep adding more and more scenarios into  that "special" Invoices resolver (you can imagine how complex it could become). But soon we'll figure out that number of permutations of Invoices fields and sub-fields for filtering is very large. Plus, there are other types in our dictionary that also require filtering.
+
+### Use Case #2
+
+> write an Invoice with a new or existing Customer
+
+Continuing with the type dictionary defined above, the GraphQL mutation could look like:
+
+    mutation UpdateInvoice (input: {
+        clientMutationId: "1",
+        invoice {
+            id: "1",
+            description: "demo invoice",
+            customer {
+                firstName: "John",
+                lastName: "Doe"
+            }
+        }
+    }){
+            clientMutationId
+            invoiceEdge {
+                id
+                date
+                amount
+                customer {
+                   id
+                   firstName
+                   lastName
+                }
+            }
+    }
+
+Again, how to fulfill this mutation?
+This mutation needs to update 2 micro-services:
+
+1. create new Customer (no `id` was specified)
+2. update existing Invoice (`id` is "1") with the `customer.id` received from the previous call
+
+GraphQL allows only to register 1 resolver for mutation and that resolver needs to coordinate customer creation and invoice update with their respective micro services.
+And again, the same questions as above. How many permutations of fields and sub-fields we can support? And what about the other similar types in the dictionary?
+
+### Conclusion
+
+There could be more and more use cases where the analysis of dependencies and therefore scheduling calls to resolve them lies outside of GraphQL natural order of execution.
+Relational databases are good at solving these problems over sets of related tables.
+However, I couldn't find a common solution of this problem when there is a need to retrieve relational data from or store it to the set of micro services.
+
+Our team has built a component that uses type metadata to classify object relationships and schedule the execution (sequence of calls to downstream services)in the correct order. This solution is not only applicable to GraphQL, but to other protocols, for example REST.
+
+## Notes
+
+Ability to orchestrate over distributed services is an extremely hot topic today as micro-services architecture becomes more and more popular.
+We've found out that there are no tools on the market that allow to quickly build such solution.
+Existing GraphQL products either automate data fetching using shared databases or require custom orchestration solution for each use case or family of use cases.
+
+We have successfully built a solution integrated with API Gateway that already serves millions of requests per day.
+
+Out solution is based on building an execution plan using [Dependency Graph](https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&uact=8&ved=0ahUKEwjSscTujYHZAhVK-mMKHftaCUAQFggxMAI&url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDependency_graph&usg=AOvVaw0wFKCwnDwjOJuW99BwOR2u) for the entire query or mutation (multiple patents filed). 
+
+Depending on the services capabilities and/or performance statistics there is a possibility to select an optimized execution plan for a given query.
+In the near future this solution will be improved with a transaction management component to ensure data integrity during mutation requests.
