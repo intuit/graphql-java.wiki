@@ -59,6 +59,7 @@ In order to filter Invoices by their `customer.name` one would need to:
 
 GraphQL spec and engine can only organize fetching dependent fields from top to bottom, i.e. resolver for `customer` field is executed after the resolver for `invoices` one.
 However, `invoices` field needs to be filtered by a predicate depending on their `customer` sub-field and there are NO provisions in GraphQL to build dependencies from bottom to top. 
+
 One way to solve the filtering problem is to define a "special" resolver that "knows" how to filter Invoices by their customer name.
 
 Then what if we slightly modify the use case?
