@@ -4,7 +4,18 @@ We’ve started supporting GraphQL about 2+ years ago.
 We’ve built some experience in GraphQL server domain and methodology to decompose complex queries and mutations, orchestrate and optimize the calls across multiple micro-services and at the same time enable their rapid parallel evolution.
 
 ## Description
-Below are 2 main use cases I'd like to discuss solutions for:
+
+There are many cases where the analysis of dependencies and therefore scheduling calls to resolve them lies outside of GraphQL natural order of execution.
+Relational databases are good at solving these problems over sets of related tables.
+However, there is no generic solution of this problem when there is a need to retrieve relational data from or store it to the set of micro services.
+
+There is a certain asymmetry in treating the resolvers.
+Selection of fields assumes there could be separate resolvers for relational fields and the GraphQL engine would aggregate/join relational results. 
+However conditional filtering by relational fields and sub-fields as well as cascaded writes across relational fields fall out of the selection resolver pattern and require special handling via specialized use case specific resolvers.
+
+Our team has built a component that uses type metadata to classify objects' relationships and schedule the execution (sequence of calls to downstream services) in the correct order. This solution is not only applicable to GraphQL, but to other protocols, for example REST.
+
+Let's discuss these use cases:
 
 ### Use case #1
 
@@ -110,14 +121,6 @@ This mutation needs to update 2 micro-services:
 
 GraphQL allows only to register 1 resolver for mutation and that resolver needs to coordinate customer creation and invoice update with their respective micro services.
 And again, the same questions as above. How many permutations of fields and sub-fields we can support? And what about the other similar types in the dictionary?
-
-### Conclusion
-
-There could be more and more use cases where the analysis of dependencies and therefore scheduling calls to resolve them lies outside of GraphQL natural order of execution.
-Relational databases are good at solving these problems over sets of related tables.
-However, I couldn't find a common solution of this problem when there is a need to retrieve relational data from or store it to the set of micro services.
-
-Our team has built a component that uses type metadata to classify object relationships and schedule the execution (sequence of calls to downstream services)in the correct order. This solution is not only applicable to GraphQL, but to other protocols, for example REST.
 
 ## Notes
 
