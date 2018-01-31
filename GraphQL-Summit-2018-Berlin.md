@@ -10,7 +10,7 @@ Relational databases are good at solving these problems over sets of related tab
 However, there is no generic solution of this problem when there is a need to retrieve relational data from or store it to the set of micro services.
 
 There is a certain asymmetry in treating the resolvers.
-Selection of fields assumes there could be separate resolvers for relational fields and the GraphQL engine would aggregate/join relational results. 
+Selection of fields assumes there could be separate resolvers for relational fields and the GraphQL engine would join relational results. 
 However conditional filtering by relational fields and sub-fields as well as cascaded writes across relational fields fall out of the selection resolver pattern and require special handling via specialized use case specific resolvers.
 
 Our team has built a component that uses type metadata to classify objects' relationships and schedule the execution (sequence of calls to downstream services) in the correct order. This solution is not only applicable to GraphQL, but to other protocols, for example REST.
