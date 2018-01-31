@@ -70,7 +70,7 @@ or, even more:
 
 > find all invoices whose customer first name is like "John" or account balance is >= $1000.00
 
-We could keep adding more and more scenarios into  that "special" Invoices resolver (you can imagine how complex it could become). But soon we'll figure out that number of permutations of Invoices fields and sub-fields for filtering is very large. Plus, there are other types in our dictionary that also require filtering.
+We could keep adding more and more scenarios into  that "special" Invoices resolver (you can imagine how complex it could become). But soon we'll figure out that number of permutations of Invoice fields and sub-fields for filtering is very large. Plus, there are other types in our dictionary that also require filtering.
 
 ### Use Case #2
 
