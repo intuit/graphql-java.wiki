@@ -1,7 +1,5 @@
 ## Elevator Pitch (< 300 characters)
-We’ve started supporting GraphQL about 2+ years ago.
-
-We’ve built some experience in GraphQL server domain and methodology to decompose complex queries and mutations, orchestrate and optimize the calls across multiple micro-services and at the same time enable their rapid parallel evolution.
+Intuit is at the half way mark on its multi-year journey to decompose its  Quickbooks online platforms into micro services connected through a single Graph. API access is kept simple by decomposing & orchestrating complex requests at the entry point, resulted in improved developer productivity.
 
 ## Description
 
