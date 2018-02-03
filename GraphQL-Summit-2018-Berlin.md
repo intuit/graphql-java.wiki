@@ -148,15 +148,15 @@ data:
   overallExperience: "I've been working as a software development professional since late nineteen eighties.",
   passionateAbout: "My passion was primarily around effective algorithms, distributed systems and compilers.",
   family: "Married, have 4 daughters and 1 dog.",
-  hobbies: "Downhill skiing, ice skating, biking, cooking".,
+  hobbies: "Downhill skiing, ice skating, biking, cooking.",
   relevantExperience:
      edges: 
        - node:
            bullet: |
              In the late nineties, I was working for Borland Intl., Inc.  where I have developed tools based 
-on compiler's theory to internationalize source base for all Borland's products, like Delphi, Borland C++ Builder, 
-Paradox, etc. In Borland, I've joined its Visibroker team that was developing the best commercial CORBA 
-implementation on the market, later chosen by Sun Microsystems as its reference CORBA implementation for JDK 1.2. 
+on compiler's theory to internationalize source bases for all Borland's products, like Delphi, Borland C++ 
+Builder, Paradox, etc. In Borland, I've joined Visibroker team that has developed the best commercial CORBA 
+implementation on the market, later chosen by Sun Microsystems as a reference implementation of CORBA for JDK 1.2. 
 I was developing the family of IDL-to-XXX and XXX-to-IDL compilers, CORBA value marshaling, Interface Repository 
 and many other CORBA and EJB container components.
        - node:
@@ -165,10 +165,11 @@ and many other CORBA and EJB container components.
 I've been doing at Intuit was related to parsers, recursive data structures and finite automata. In 2010, I've 
 developed a query language to pass arbitrary query criteria to Intuit's v3 RESTful services. The query language 
 was based on simplified JPA-QL syntax and therefore it is known at Intuit as SimpleQuery. Since 2015 I've been the 
-main contributor and technical lead for the foundation of next Intuit Online Platform (v4 services) that is built 
-on the principal of services connected/related to each other via graph. That's how we started our journey with 
-GraphQL. Since then, I contributed to building API Gateway with GraphQL, REST and Batch capabilities. During our 
-GraphQL integration journey, we've fixed several performance degradation bugs in GraphQL library we use (10x 
-improvement of GraphQL overhead) and contributed those improvements back to the open source community. I am also 
-currently involved into refactoring/optimizing open source GraphQL library for Java.
+main contributor and technical lead for the foundation of the next Intuit Online Platform (v4 services) that is 
+built on the principles of services connected/related to each other via graph. That's how we started our journey 
+with GraphQL. Since then, I've contributed to building API Gateway with GraphQL, REST and Batch capabilities. 
+During our GraphQL integration journey, we've fixed several performance bugs in open source GraphQL Java library 
+that we use (10x improvement of GraphQL overhead) and contributed those improvements back to the open source 
+community. I am also currently involved into refactoring/optimizing open source GraphQL Java library, focusing on 
+simplifying/optimizing core algorithms and improving maintainability.
 ```
