@@ -1,3 +1,5 @@
+[Submitted Version](https://www.papercall.io/talks/59789/children/59790)
+
 ## Elevator Pitch (< 300 characters)
 Intuit is at the half way mark on its multi-year journey to decompose its  Quickbooks online platforms into micro services connected through a single Graph. API access is kept simple by decomposing & orchestrating complex requests at the entry point, resulted in improved developer productivity.
 
@@ -12,6 +14,8 @@ Selection of fields assumes there could be separate resolvers for relational fie
 However conditional filtering by relational fields and sub-fields as well as cascaded writes across relational fields fall out of the selection resolver pattern and require special handling via specialized use case specific resolvers.
 
 Our team has built a component that uses type metadata to classify objects' relationships and schedule the execution (sequence of calls to downstream services) in the correct order. This solution is not only applicable to GraphQL, but to other protocols, for example REST.
+
+[During this talk I will walk you through our solution]
 
 Let's discuss these use cases:
 
@@ -119,6 +123,8 @@ This mutation needs to update 2 micro-services:
 
 GraphQL allows only to register 1 resolver for mutation and that resolver needs to coordinate customer creation and invoice update with their respective micro services.
 And again, the same questions as above. How many permutations of fields and sub-fields we can support? And what about the other similar types in the dictionary?
+
+[Here I will demonstrate and explain our solution to the above use cases]
 
 ## Notes
 
